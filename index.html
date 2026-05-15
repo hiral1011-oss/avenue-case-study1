@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVENUE — Case Study | Hiral Mamaniya</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+
+  :root {
+    --purple-dark: #3D1F8C;
+    --purple-mid: #6B3AAD;
+    --purple-light: #EDE6F8;
+    --purple-accent: #C9B3E8;
+    --text-dark: #1a1a2e;
+    --text-body: #444;
+    --text-muted: #888;
+    --white: #ffffff;
+    --bg: #fafaf9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    border-bottom: 1px solid #f0edf8;
+    position: sticky;
+    top: 0;
+    background: rgba(250,250,249,0.95);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--purple-dark); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; }
+  .nav-back { font-size: 13px; color: var(--purple-dark); text-decoration: none; font-weight: 500; border: 1.5px solid var(--purple-accent); padding: 7px 16px; border-radius: 20px; }
+
+  /* HERO */
+  .hero {
+    padding: 80px 80px 0;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .tag { background: var(--purple-light); color: var(--purple-dark); font-size: 11px; font-weight: 500; padding: 5px 12px; border-radius: 20px; letter-spacing: 0.04em; }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    max-width: 760px;
+  }
+  .hero h1 span { color: var(--purple-dark); }
+  .hero-sub { font-size: 17px; color: var(--text-body); font-weight: 300; line-height: 1.7; max-width: 580px; margin-bottom: 48px; }
+
+  /* OVERVIEW */
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: #e8e4f4;
+    border: 1px solid #e8e4f4;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 60px;
+  }
+
+  .overview-item { background: var(--white); padding: 20px 24px; }
+  .overview-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; font-weight: 500; }
+  .overview-value { font-size: 13px; color: var(--text-dark); font-weight: 500; line-height: 1.5; }
+
+  /* COVER */
+  .cover-img {
+    width: 100%;
+    height: 480px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #3D1F8C 40%, #8A5CC0 80%, #C9B3E8 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-img::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 60%);
+  }
+
+  .img-placeholder { text-align: center; color: rgba(255,255,255,0.6); z-index: 1; }
+  .img-placeholder .icon { font-size: 52px; margin-bottom: 14px; }
+  .img-placeholder p { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; margin-bottom: 6px; }
+  .img-placeholder small { font-size: 11px; opacity: 0.6; }
+
+  /* CONTENT */
+  .content { max-width: 1100px; margin: 0 auto; padding: 80px 80px 120px; }
+  .section { margin-bottom: 80px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--purple-mid);
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--purple-accent); max-width: 60px; }
+
+  .section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    max-width: 720px;
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--text-body);
+    line-height: 1.85;
+    font-weight: 300;
+    max-width: 700px;
+    margin-bottom: 16px;
+  }
+  .section p strong { color: var(--text-dark); font-weight: 600; }
+
+  /* HIGHLIGHT */
+  .highlight {
+    background: var(--purple-light);
+    border-left: 3px solid var(--purple-dark);
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin: 24px 0;
+    max-width: 700px;
+  }
+  .highlight p { font-size: 15px; color: var(--purple-dark); font-weight: 500; line-height: 1.65; margin: 0; }
+
+  /* WARNING BOX — for things that went wrong */
+  .warning-box {
+    background: #fff8e6;
+    border-left: 3px solid #f59e0b;
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin: 24px 0;
+    max-width: 700px;
+  }
+  .warning-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #d97706; font-weight: 600; margin-bottom: 8px; }
+  .warning-box p { font-size: 15px; color: #78350f; font-weight: 400; line-height: 1.65; margin: 0; }
+
+  /* DECISION BOX */
+  .decision-box {
+    background: #f0fdf4;
+    border-left: 3px solid #22c55e;
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin: 24px 0;
+    max-width: 700px;
+  }
+  .decision-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #16a34a; font-weight: 600; margin-bottom: 8px; }
+  .decision-box p { font-size: 15px; color: #14532d; font-weight: 400; line-height: 1.65; margin: 0; }
+
+  /* ROLE LIST */
+  .role-list { list-style: none; margin: 20px 0; display: flex; flex-direction: column; gap: 10px; max-width: 700px; }
+  .role-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; color: #444; font-weight: 300; line-height: 1.6; }
+  .role-list li span { color: var(--purple-dark); font-weight: 600; flex-shrink: 0; }
+
+  /* IMAGE BLOCKS */
+  .img-block { width: 100%; border-radius: 12px; overflow: hidden; margin: 32px 0; border: 1px solid #e8e4f4; }
+  .img-block-inner {
+    background: linear-gradient(135deg, #EDE6F8, #DDD0F2);
+    height: 340px;
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; color: var(--purple-mid);
+  }
+  .img-block-inner.dark { background: linear-gradient(135deg, #3D1F8C, #6B3AAD); color: rgba(255,255,255,0.7); }
+  .img-block-inner .ph-icon { font-size: 40px; }
+  .img-block-inner .ph-label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+  .img-block-inner .ph-sub { font-size: 11px; opacity: 0.7; text-align: center; max-width: 300px; }
+  .img-block-caption { padding: 12px 16px; font-size: 12px; color: var(--text-muted); background: var(--white); border-top: 1px solid #f0edf8; font-style: italic; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 32px 0; }
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+
+  /* METHOD CARDS */
+  .method-card {
+    background: var(--white);
+    border: 1px solid #e8e4f4;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .method-icon { width: 40px; height: 40px; background: var(--purple-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
+  .method-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+  .method-finding { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+  .method-action { font-size: 12px; color: var(--purple-dark); font-weight: 500; background: var(--purple-light); padding: 6px 10px; border-radius: 4px; display: inline-block; }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 40px 0; }
+  .stat-card { background: var(--white); border: 1px solid #e8e4f4; border-radius: 12px; padding: 32px 24px; text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; color: var(--purple-dark); line-height: 1; margin-bottom: 8px; }
+  .stat-label { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* RESEARCH FINDINGS */
+  .finding-row { display: flex; gap: 16px; margin-bottom: 14px; max-width: 700px; align-items: flex-start; }
+  .finding-num { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); background: var(--purple-dark); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .finding-text { font-size: 15px; color: var(--text-body); font-weight: 300; line-height: 1.7; }
+  .finding-text strong { color: var(--text-dark); font-weight: 600; }
+
+  /* VERSION COMPARE */
+  .version-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 32px 0; }
+  .version-card { border-radius: 12px; overflow: hidden; border: 1px solid #e8e4f4; }
+  .version-header { padding: 12px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .version-header.v1 { background: #f5f5f5; color: #888; }
+  .version-header.v2 { background: var(--purple-dark); color: white; }
+  .version-img { height: 240px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; }
+  .version-img.v1 { background: linear-gradient(135deg, #f0edf8, #e4dff5); color: var(--purple-mid); }
+  .version-img.v2 { background: linear-gradient(135deg, #C9B3E8, #6B3AAD); color: rgba(255,255,255,0.8); }
+  .version-img .v-icon { font-size: 32px; }
+  .version-img .v-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+  .version-img .v-sub { font-size: 10px; opacity: 0.7; text-align: center; max-width: 200px; }
+  .version-footer { padding: 12px 16px; font-size: 12px; color: var(--text-muted); background: var(--white); font-style: italic; border-top: 1px solid #f0edf8; }
+
+  /* TIMELINE */
+  .timeline { margin: 32px 0; max-width: 700px; }
+  .tl-item { display: flex; gap: 20px; margin-bottom: 28px; align-items: flex-start; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--purple-dark); flex-shrink: 0; margin-top: 6px; }
+  .tl-line { position: relative; }
+  .tl-week { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple-mid); font-weight: 600; margin-bottom: 4px; }
+  .tl-desc { font-size: 14px; color: var(--text-body); font-weight: 300; line-height: 1.6; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: #f0edf8; margin: 60px 0; }
+
+  /* QUOTE */
+  .quote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+  .quote-card { background: var(--white); border: 1px solid #e8e4f4; border-radius: 10px; padding: 20px 24px; }
+  .quote-text { font-size: 14px; color: var(--text-body); font-weight: 300; line-height: 1.7; font-style: italic; margin-bottom: 10px; }
+  .quote-attr { font-size: 11px; color: var(--purple-mid); font-weight: 500; }
+
+  /* NEXT */
+  .next-project { background: var(--purple-dark); padding: 60px 80px; display: flex; justify-content: space-between; align-items: center; }
+  .next-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+  .next-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; color: white; }
+  .next-btn { background: white; color: var(--purple-dark); padding: 12px 28px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+
+  @media (max-width: 768px) {
+    nav, .hero, .content { padding-left: 24px; padding-right: 24px; }
+    .overview { grid-template-columns: 1fr 1fr; }
+    .stats, .two-col, .three-col, .version-compare, .quote-row { grid-template-columns: 1fr; }
+    .next-project { flex-direction: column; gap: 24px; padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">HM</div>
+  <div class="nav-links">
+    <a href="#">Work</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+    <a href="#" class="nav-back">← Back to Work</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag-row">
+    <span class="tag">UX Research</span>
+    <span class="tag">Interaction Design</span>
+    <span class="tag">Usability Evaluation</span>
+    <span class="tag">Figma · Miro</span>
+    <span class="tag">HTA · SHERPA · KLM</span>
+    <span class="tag">Team of 6 · 13 Weeks</span>
+  </div>
+
+  <h1>AVENUE — <span>Designing for Passengers</span> Who Can't Look at a Screen</h1>
+  <p class="hero-sub">A 13-week academic project to design a rear-seat infotainment system from scratch. My role: user research, requirements specification, prototyping, task flow analysis, and usability evaluation. Key outcome: 52% reduction in task-switching time, validated through formal evaluation methods and user testing with 8 participants.</p>
+
+  <div class="overview">
+    <div class="overview-item">
+      <div class="overview-label">Project Type</div>
+      <div class="overview-value">Academic Group Project · University of Nottingham</div>
+    </div>
+    <div class="overview-item">
+      <div class="overview-label">My Role</div>
+      <div class="overview-value">UX Designer</div>
+    </div>
+    <div class="overview-item">
+      <div class="overview-label">Timeline</div>
+      <div class="overview-value">Feb 2023 – May 2023</div>
+    </div>
+    <div class="overview-item">
+      <div class="overview-label">Tools</div>
+      <div class="overview-value">Figma · Miro</div>
+    </div>
+    <div class="overview-item">
+      <div class="overview-label">Methods</div>
+      <div class="overview-value">HTA · SHERPA · KLM · Think-Aloud · Kano Model</div>
+    </div>
+  </div>
+</div>
+
+<!-- COVER -->
+<div class="cover-img">
+  <div class="img-placeholder">
+    <div class="icon">🖥️</div>
+    <p>Hero Cover Image</p>
+    <small>Add your best AVENUE high-fidelity screen or system mockup here</small>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- THE PROBLEM -->
+  <div class="section">
+    <div class="section-label">The Problem</div>
+    <h2>Rear-seat passengers are passengers in every sense of the word. Including in their own experience.</h2>
+
+    <p>The driver controls the temperature, the music, the route. For passengers on long journeys, especially those prone to motion sickness, the experience is passive at best and deeply uncomfortable at worst. Existing infotainment systems — where they exist at all — were designed primarily for the driver. Rear-seat screens were an afterthought, with interfaces that felt unfamiliar and interactions that demanded more attention than a moving vehicle should ask for.</p>
+
+    <p>The brief was clear on the surface: design a rear-seat infotainment system. But the harder question underneath it was this:</p>
+
+    <div class="highlight">
+      <p><strong>How do you design a screen-based system for people who can't comfortably look at a screen?</strong> Motion sickness is triggered by visual motion. Asking a rear-seat passenger to navigate menus during a motorway journey isn't just bad UX — it's physically uncomfortable.</p>
+    </div>
+
+    <p>This constraint shaped every design decision I made across the 13 weeks.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- MY ROLE -->
+  <div class="section">
+    <div class="section-label">My Role</div>
+    <h2>Where I came in — and what I owned.</h2>
+
+    <p>In a team of six, my responsibilities spanned the full design process:</p>
+
+    <ul class="role-list">
+      <li><span>→</span> User Research & Empathy Mapping — conducting interviews, synthesising findings, building the empathy map in Miro</li>
+      <li><span>→</span> User Requirements Specification — translating research into 25 structured requirements using the Volere template and Kano Model</li>
+      <li><span>→</span> Prototyping — designing the Content Library and Media Player screens end-to-end in Figma, from low-fidelity sketches to high-fidelity interactive prototypes</li>
+      <li><span>→</span> Task Flow Analysis & Design — mapping all system task flows using Hierarchical Task Analysis</li>
+      <li><span>→</span> Usability Evaluation — running SHERPA error analysis, KLM timing analysis, Think-Aloud testing, and the AVENUEQ usability questionnaire</li>
+    </ul>
+
+    <p>This wasn't a narrow lane. It meant being present at every stage where a design decision was made — and being responsible for justifying those decisions with evidence, not gut feeling.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- RESEARCH -->
+  <div class="section">
+    <div class="section-label">The Research</div>
+    <h2>We interviewed 5 people. Three patterns changed everything.</h2>
+
+    <p>I took notes during user interviews and contributed directly to the empathy mapping session in Miro. We recruited 5 participants based on their experience as rear-seat passengers, running semi-structured interviews across three areas: travel experience, in-car experience, and interaction with infotainment systems.</p>
+
+    <p>Three findings came up consistently enough to become non-negotiable design constraints:</p>
+
+    <div style="margin: 28px 0;">
+      <div class="finding-row">
+        <div class="finding-num">1</div>
+        <div class="finding-text"><strong>Reading from a moving screen caused discomfort.</strong> Three of five participants reported difficulty reading from a device in a moving car. This immediately ruled out any design that required sustained visual attention.</div>
+      </div>
+      <div class="finding-row">
+        <div class="finding-num">2</div>
+        <div class="finding-text"><strong>Infotainment interfaces felt alien.</strong> Four participants said the in-car interface felt different to their phones and tablets, requiring adjustment time. This told us: don't reinvent patterns. Mirror what users already know.</div>
+      </div>
+      <div class="finding-row">
+        <div class="finding-num">3</div>
+        <div class="finding-text"><strong>Voice commands consistently failed.</strong> Three participants had given up on voice commands entirely because the system wouldn't recognise them. This told us voice could be a feature — but couldn't be the only way to interact.</div>
+      </div>
+    </div>
+
+    <div class="img-block">
+      <div class="img-block-inner">
+        <div class="ph-icon">🗺️</div>
+        <div class="ph-label">Empathy Map — Car Journey Experience</div>
+        <div class="ph-sub">Add your Miro empathy map showing Think/Feel, Hear, See, Say/Do, Pain, Gain</div>
+      </div>
+      <div class="img-block-caption">Empathy mapping session — synthesising findings from 5 participant interviews into user pain points and motivations</div>
+    </div>
+
+    <p>I then worked on translating these findings into a Context-of-Use Analysis covering task frequencies, physical environment, cognitive demands, and social factors. One insight from this analysis became the backbone of every screen I designed:</p>
+
+    <div class="highlight">
+      <p>Rear-seat passengers perform tasks in <strong>short, interrupted bursts</strong>. They glance, look away, recover, return. Every interaction needed to be completable in under 3 seconds of visual attention. Deep menu hierarchies, dense information layouts, and anything requiring sustained focus were ruled out.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- REQUIREMENTS -->
+  <div class="section">
+    <div class="section-label">User Requirements</div>
+    <h2>25 requirements. One framework to prioritise them.</h2>
+
+    <p>I contributed to defining and documenting 25 user requirements using the Volere template — specifying what each requirement was, why we needed it, where it came from, and how we'd test it.</p>
+
+    <p>But 25 requirements on a 13-week timeline is too many to execute properly. We needed a framework to prioritise. I applied the <strong>Kano Model</strong> — categorising features into Must-haves, Performance requirements, and Delighters.</p>
+
+    <div class="warning-box">
+      <div class="warning-label">⚠️ Where things went wrong — prioritisation conflict</div>
+      <p>Early in the project, the team wanted to treat almost everything as a Must-have. AR navigation, memory clippings, personalised recommendations — all proposed as essential. Without a structured framework this would have caused scope creep and an under-evaluated prototype. I pushed for the Kano Model to force the conversation. Features like Augmented Reality were moved to Delighters — desirable but not testable in 13 weeks. Must-haves became the foundation: physical controls, voice UI, GPS navigation, media playback, accessibility settings.</p>
+    </div>
+
+    <div class="decision-box">
+      <div class="decision-label">✓ The decision — and why it mattered</div>
+      <p>By enforcing Kano categorisation, we protected the core product from being diluted. The features we shipped were properly researched, designed, and evaluated. The features we deferred were documented as future recommendations — which is exactly what a real product team would do.</p>
+    </div>
+
+    <div class="img-block">
+      <div class="img-block-inner">
+        <div class="ph-icon">📋</div>
+        <div class="ph-label">Volere Requirements Cards</div>
+        <div class="ph-sub">Add your Figma Volere card template showing 3–4 key requirements with rationale, source, fit criterion and priority</div>
+      </div>
+      <div class="img-block-caption">User Requirements Specification — 25 requirements structured using the Volere template, categorised by the Kano Model</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- DESIGN -->
+  <div class="section">
+    <div class="section-label">The Design</div>
+    <h2>The hardest screen I designed: the Content Library.</h2>
+
+    <p>I owned the end-to-end UX of the Content Library and Media Player — the two screens passengers would spend the most time on during a journey. This is where the core design tension of the project played out most directly.</p>
+
+    <p>My first version of the Content Library tried to surface everything at once. Recently played, top mixes, downloads, categories, shows, movies — all on one screen. It looked thorough. It was actually unusable for someone who could only glance at a screen for 2–3 seconds at a time.</p>
+
+    <div class="version-compare">
+      <div class="version-card">
+        <div class="version-header v1">Version 1 — Comprehensive but unusable</div>
+        <div class="version-img v1">
+          <div class="v-icon">📱</div>
+          <div class="v-label">Content Library V1</div>
+          <div class="v-sub">Add your V1 low-fi or hi-fi Content Library screen</div>
+        </div>
+        <div class="version-footer">Everything visible. Too much to process. Failed for motion-sickness context.</div>
+      </div>
+      <div class="version-card">
+        <div class="version-header v2">Version 2 — Recency-first, one tap to more</div>
+        <div class="version-img v2">
+          <div class="v-icon">📱</div>
+          <div class="v-label">Content Library V2</div>
+          <div class="v-sub">Add your V2 high-fidelity Content Library screen</div>
+        </div>
+        <div class="version-footer">Continue Watching → Recently Played → Newly Added. Full browse one tap deeper.</div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <p>The trade-off I made: I restructured the Content Library around <strong>recency and prediction</strong> rather than completeness. The screen led with "Continue Watching," "Recently Played," and "Newly Added" — the three things passengers actually wanted in the first 10 seconds of a journey. Full browsing was still available, just one tap deeper. A passenger who could only glance at the screen for 3 seconds could still get to what they wanted.</p>
+    </div>
+
+    <div class="img-block">
+      <div class="img-block-inner dark">
+        <div class="ph-icon">🎵</div>
+        <div class="ph-label">Media Player — High Fidelity</div>
+        <div class="ph-sub">Add your final Media Player Figma screen — the 3D carousel, playback controls, inline menu</div>
+      </div>
+      <div class="img-block-caption">Media Player — high-fidelity prototype showing 3D carousel, playback controls, and minimise-to-bar interaction</div>
+    </div>
+
+    <p>The Media Player followed the same principle — the most frequently used controls (play/pause, skip, volume) were always visible without any navigation. More advanced options like adding to playlist or favouriting were one tap away inside an inline menu accessed via a vertical ellipsis icon.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- HOME SCREEN -->
+  <div class="section">
+    <div class="section-label">System Design</div>
+    <h2>The Home Screen: 7 sections, one constraint.</h2>
+
+    <p>While I owned the Content Library and Media Player, I also contributed to the overall home screen layout and system design decisions. The home screen was divided into 7 sections: Status Bar, Collapsible Side Bar, Bottom Nav Bar, Navigation Map View, Quick Information, Recently Accessed, and Content Library & Media Player.</p>
+
+    <p>The collapsible side bar was a direct response to the motion-sickness constraint — it provided more screen space and reduced visual clutter when collapsed, while still giving quick access to calls, messages, routines, controls, and settings when needed.</p>
+
+    <div class="img-block">
+      <div class="img-block-inner">
+        <div class="ph-icon">🖥️</div>
+        <div class="ph-label">Home Screen — Version 2</div>
+        <div class="ph-sub">Add your final Home Screen Figma mockup showing all 7 sections</div>
+      </div>
+      <div class="img-block-caption">Home Screen Version 2 — collapsible sidebar, Quick Settings, map navigation, media library, and real-time widgets</div>
+    </div>
+
+    <div class="two-col">
+      <div class="img-block" style="margin:0;">
+        <div class="img-block-inner" style="height:240px;">
+          <div class="ph-icon">⚙️</div>
+          <div class="ph-label">Quick Settings</div>
+          <div class="ph-sub">Add Quick Settings pop-up screen</div>
+        </div>
+        <div class="img-block-caption">Quick Settings — brightness, volume, font size, dark/light mode</div>
+      </div>
+      <div class="img-block" style="margin:0;">
+        <div class="img-block-inner" style="height:240px;">
+          <div class="ph-icon">🗺️</div>
+          <div class="ph-label">AR Navigation Mode</div>
+          <div class="ph-sub">Add AR mode map screen</div>
+        </div>
+        <div class="img-block-caption">AR Navigation — real-time landmark overlays, food joints, ETA</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- EVALUATION -->
+  <div class="section">
+    <div class="section-label">The Evaluation</div>
+    <h2>Three evaluation methods. Each one told us something different.</h2>
+
+    <p>I ran evaluation across three layers — non-user testing first, then user testing, then quantitative measurement. This was deliberate: non-user testing finds structural problems before real users ever see them.</p>
+
+    <div class="three-col">
+      <div class="method-card">
+        <div class="method-icon">🗂️</div>
+        <div class="method-title">Hierarchical Task Analysis</div>
+        <div class="method-finding">Mapped every task in the system into sub-tasks. Found that switching User Modes was buried inside Profile Settings — a structural problem that would cause users not to know which mode they were in.</div>
+        <div class="method-action">Fix: Persistent mode indicator added to status bar</div>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">⚠️</div>
+        <div class="method-title">SHERPA Error Analysis</div>
+        <div class="method-finding">Applied to HTA task flows. Identified 6 potential human errors before any user testing. Most critical: Memory Clippings recording had no inactivity stop — a user who fell asleep could record hours of footage.</div>
+        <div class="method-action">Fix: Auto-stop after 10 minutes of inactivity added</div>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">⌨️</div>
+        <div class="method-title">Keystroke Level Model</div>
+        <div class="method-finding">Quantified task efficiency across both versions. Operators assumed experienced users. Average times: Button press 0.1s, Pointing 1.1s, Mental preparation 1.2s, System response 0.75s.</div>
+        <div class="method-action">Result: V2 took 31.75s vs V1's 67.9s for same 4 tasks</div>
+      </div>
+    </div>
+
+    <div class="img-block">
+      <div class="img-block-inner">
+        <div class="ph-icon">📊</div>
+        <div class="ph-label">HTA Flowchart — Full System</div>
+        <div class="ph-sub">Add your full HTA diagram showing the 4 main branches: Information, Entertainment, Utilities, Apps</div>
+      </div>
+      <div class="img-block-caption">Hierarchical Task Analysis — mapping all system task flows to identify complexity and potential error points</div>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-label">⚠️ What went wrong — and what I did about it</div>
+      <p>During SHERPA analysis, I found that our initial design allowed recording to start automatically when a user opened the Memory Clippings section. This was a Selection error (S1) — a user who dozed off mid-journey could unknowingly record for hours. This wasn't caught during design because it seemed like an edge case. SHERPA forced us to consider it systematically. The fix — an auto-stop after 10 minutes of inactivity — was added before any user touched the prototype. This is exactly what structured evaluation is for.</p>
+    </div>
+
+    <p>User testing used the <strong>Think-Aloud Protocol</strong> with 8 participants completing tasks across both versions in a counterbalanced order. Participants were asked to verbalise their thought process throughout. Findings were then quantified using the <strong>AVENUEQ questionnaire</strong> — our custom usability framework covering 21 metrics across experience, functionality, usability, learnability, and workload.</p>
+
+    <div class="img-block">
+      <div class="img-block-inner">
+        <div class="ph-icon">👥</div>
+        <div class="ph-label">Think-Aloud Testing Session</div>
+        <div class="ph-sub">Add a photo or screengrab from user testing, or your AVENUEQ results table/chart</div>
+      </div>
+      <div class="img-block-caption">Think-Aloud Protocol — 8 participants tested both versions, tasks counterbalanced to reduce order bias</div>
+    </div>
+
+    <p>Here's what participants actually said:</p>
+
+    <div class="quote-row">
+      <div class="quote-card">
+        <div class="quote-text">"Switching user modes in Version 1 took longer than expected and the process was not very intuitive."</div>
+        <div class="quote-attr">Participant — Version 1, Change User Mode task</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">"Changing user modes in Version 2 was quick and smooth, allowing me to easily adapt the system to my preferences."</div>
+        <div class="quote-attr">Same participant — Version 2, same task</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">"Finding the settings to toggle Bluetooth and Wi-Fi in Version 1 was confusing. I had to search through multiple menus."</div>
+        <div class="quote-attr">Participant — Version 1, Toggle Connectivity task</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-text">"Version 2 provided a smooth and enjoyable user experience, making it an excellent addition to my driving experience."</div>
+        <div class="quote-attr">Participant — Version 2, General Comments</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- IMPACT -->
+  <div class="section">
+    <div class="section-label">The Impact</div>
+    <h2>Numbers you can point to. Context that makes them meaningful.</h2>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num">52%</div>
+        <div class="stat-label">Reduction in task-switching time<br>V1: 67.9s → V2: 31.75s (KLM validated)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">+1.50</div>
+        <div class="stat-label">Improvement in task straightforwardness<br>Largest gain across all 21 AVENUEQ metrics</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Usability errors identified and resolved<br>Before any user touched the prototype — via SHERPA</div>
+      </div>
+    </div>
+
+    <p>Version 2 outperformed Version 1 on every positive metric in the AVENUEQ questionnaire — overall experience (+1.40), functionality (+1.35), task straightforwardness (+1.50), learning ease (+1.15) — while simultaneously reducing mental effort, physical effort, and stress levels. Lower scores on effort and stress metrics indicate less cognitive demand, not lower quality.</p>
+
+    <div class="highlight">
+      <p>The mean net satisfaction rating for Version 2 was <strong>69.38 vs 48.50 for Version 1</strong> — an average improvement of 20.88 points across 8 participants. Version 2 also showed a smaller range of ratings (34 vs 39), indicating a more consistent experience across users.</p>
+    </div>
+
+    <div class="img-block">
+      <div class="img-block-inner dark">
+        <div class="ph-icon">📈</div>
+        <div class="ph-label">AVENUEQ Results — V1 vs V2 Comparison</div>
+        <div class="ph-sub">Add your AVENUEQ table or a chart visualising the 21-metric comparison between Version 1 and Version 2</div>
+      </div>
+      <div class="img-block-caption">AVENUEQ usability questionnaire results — Version 2 outperformed Version 1 on 18 of 21 metrics</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- REFLECTION -->
+  <div class="section">
+    <div class="section-label">Reflection</div>
+    <h2>What I'd do differently — and what this project taught me.</h2>
+
+    <p>The evaluation gave us strong results, but our 8 participants skewed toward younger, tech-familiar users. A system designed for families on long journeys needs to work for a 55-year-old who has never used an infotainment system and a 10-year-old in Kids Mode. Our Kids Mode and accessibility features were designed with this in mind — but they deserved dedicated testing that the 13-week timeline didn't allow.</p>
+
+    <p>I'd also have run a longitudinal study. Usability testing in a controlled environment tells you if someone can complete a task. It doesn't tell you if they'll still enjoy the system on hour three of a motorway journey, when tiredness, boredom, and motion sickness interact in ways a lab session can't replicate.</p>
+
+    <div class="highlight">
+      <p>The most important thing this project taught me: <strong>evaluation methods exist for a reason.</strong> SHERPA found a real error that no one had noticed during design. HTA found a structural problem in the User Modes flow. These weren't academic exercises — they prevented genuine usability failures from reaching users. I'll apply structured evaluation methods on every project I work on going forward.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- NEXT PROJECT -->
+<div class="next-project">
+  <div>
+    <div class="next-label">Next Case Study</div>
+    <div class="next-title">eBay 2.0 — Redesigning for Trust →</div>
+  </div>
+  <div class="next-btn">View Case Study</div>
+</div>
+
+</body>
+</html>
